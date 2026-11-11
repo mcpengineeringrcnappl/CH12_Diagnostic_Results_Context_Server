@@ -1,0 +1,17 @@
+{
+  "chapter": 12,
+  "directory": "CH12_Diagnostic_Results_Context_Server",
+  "title": "Diagnostic Results Context Server",
+  "status": "verified-sandbox-companion",
+  "verification_scope": "reliability-v2",
+  "verification_base": "python:3.13-slim",
+  "backend_tests": 45,
+  "frontend_tests": 12,
+  "database_role": "application DML allowed; schema DDL denied",
+  "packaged_without_bind_mounts": "passed",
+  "browser_checks": 18,
+  "screenshots": 17,
+  "verified_at": "2026-11-10T16:56:57.631Z",
+  "duration_seconds": 81,
+  "limits": "Bounded synthetic companion; external integrations and production qualification are not claimed."
+}

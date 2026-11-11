@@ -1,0 +1,269 @@
+{
+  "chapter": 12,
+  "title": "Diagnostic Results Context Server",
+  "concept": "Resource Engineering and Resource Templates",
+  "domain": "Healthcare Diagnostics",
+  "policy": "Use synthetic data enforce patient/encounter scoping never expose PHI through predictable resource identifiers.",
+  "entities": [
+    "Patient token",
+    "encounter",
+    "test",
+    "result",
+    "specimen",
+    "reference range"
+  ],
+  "capabilities": [
+    {
+      "name": "patient_scoped_result_resources",
+      "description": "Patient-scoped result resources",
+      "server": "primary"
+    },
+    {
+      "name": "report_templates",
+      "description": "report templates",
+      "server": "primary"
+    },
+    {
+      "name": "reference_range_lookup",
+      "description": "reference range lookup",
+      "server": "primary"
+    },
+    {
+      "name": "specimen_status",
+      "description": "specimen status",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": true,
+  "workflow": "diagnostics-review",
+  "records": [
+    {
+      "id": "a0982b90-6bf7-47c7-9b5a-7096889dba27",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Patient token / synthetic alpha",
+      "kind": "Patient token",
+      "data": {
+        "test": "Synthetic glucose",
+        "reference_range": {
+          "low": 70,
+          "high": 100,
+          "unit": "mg/dL"
+        },
+        "results": [
+          {
+            "value": 94,
+            "unit": "mg/dL",
+            "collected_at": "2026-09-10"
+          },
+          {
+            "value": 101,
+            "unit": "mg/dL",
+            "collected_at": "2026-10-10"
+          }
+        ],
+        "specimen": {
+          "id": "opaque-specimen-a",
+          "state": "processed",
+          "collected_at": "2026-10-10"
+        }
+      }
+    },
+    {
+      "id": "f73116d0-627c-4cff-9db2-6162af7616e1",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Patient token / synthetic beta",
+      "kind": "Patient token",
+      "data": {
+        "test": "Synthetic glucose",
+        "reference_range": {
+          "low": 70,
+          "high": 100,
+          "unit": "mg/dL"
+        },
+        "results": [
+          {
+            "value": 94,
+            "unit": "mg/dL",
+            "collected_at": "2026-09-10"
+          },
+          {
+            "value": 101,
+            "unit": "mg/dL",
+            "collected_at": "2026-10-10"
+          }
+        ],
+        "specimen": {
+          "id": "opaque-specimen-a",
+          "state": "processed",
+          "collected_at": "2026-10-10"
+        }
+      }
+    },
+    {
+      "id": "a6cb0dfc-015f-45c4-9c3c-cc656948be48",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Patient token / synthetic alpha",
+      "kind": "Patient token",
+      "data": {
+        "test": "Synthetic glucose",
+        "reference_range": {
+          "low": 70,
+          "high": 100,
+          "unit": "mg/dL"
+        },
+        "results": [
+          {
+            "value": 94,
+            "unit": "mg/dL",
+            "collected_at": "2026-09-10"
+          },
+          {
+            "value": 101,
+            "unit": "mg/dL",
+            "collected_at": "2026-10-10"
+          }
+        ],
+        "specimen": {
+          "id": "opaque-specimen-a",
+          "state": "processed",
+          "collected_at": "2026-10-10"
+        }
+      }
+    },
+    {
+      "id": "4fe4b813-52e8-442b-b7d7-32c95762324d",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Patient token / synthetic beta",
+      "kind": "Patient token",
+      "data": {
+        "test": "Synthetic glucose",
+        "reference_range": {
+          "low": 70,
+          "high": 100,
+          "unit": "mg/dL"
+        },
+        "results": [
+          {
+            "value": 94,
+            "unit": "mg/dL",
+            "collected_at": "2026-09-10"
+          },
+          {
+            "value": 101,
+            "unit": "mg/dL",
+            "collected_at": "2026-10-10"
+          }
+        ],
+        "specimen": {
+          "id": "opaque-specimen-a",
+          "state": "processed",
+          "collected_at": "2026-10-10"
+        }
+      }
+    }
+  ],
+  "example_parameters": {},
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "test": {
+        "type": "string"
+      },
+      "reference_range": {
+        "type": "object",
+        "properties": {
+          "low": {
+            "type": "integer"
+          },
+          "high": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "low",
+          "high",
+          "unit"
+        ]
+      },
+      "results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "collected_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "collected_at"
+          ]
+        }
+      },
+      "specimen": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "collected_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "collected_at"
+        ]
+      }
+    },
+    "required": [
+      "test",
+      "reference_range",
+      "results",
+      "specimen"
+    ]
+  },
+  "ui_port": 5185,
+  "api_port": 8012,
+  "accent": "#34746c",
+  "personas": [
+    "Clinician",
+    "lab technician",
+    "patient"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
